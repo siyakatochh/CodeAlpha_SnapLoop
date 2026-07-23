@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="width:400px; margin:auto; background:white; padding:30px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2);">
+
+    <h1 style="text-align:center;">📝 Create Account</h1>
+
+    <br>
+
+    {% if error %}
+        <p style="color:red; text-align:center;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label><b>Username</b></label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter Username"
+            required
+            style="width:100%; padding:10px; margin-top:5px; margin-bottom:15px;"
+        >
+
+        <label><b>Email</b></label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter Email"
+            required
+            style="width:100%; padding:10px; margin-top:5px; margin-bottom:15px;"
+        >
+
+        <label><b>Password</b></label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+            style="width:100%; padding:10px; margin-top:5px; margin-bottom:15px;"
+        >
+
+        <label><b>Confirm Password</b></label>
+
+        <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm Password"
+            required
+            style="width:100%; padding:10px; margin-top:5px; margin-bottom:20px;"
+        >
+
+        <button
+            type="submit"
+            style="width:100%; padding:12px; background:#16a34a; color:white; border:none; border-radius:5px; cursor:pointer;"
+        >
+            Register
+        </button>
+
+    </form>
+
+    <br>
+
+    <p style="text-align:center;">
+        Already have an account?
+        <a href="/login/">Login Here</a>
+    </p>
+
+</div>
+
+{% endblock %}
